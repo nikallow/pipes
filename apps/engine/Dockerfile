@@ -9,7 +9,9 @@ RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache
     CGO_ENABLED=0 go build -mod=readonly -trimpath -ldflags="-s -w" -o /engine ./cmd/engine
 
 FROM alpine:3.25.1
-RUN apk add --no-cache ca-certificates=20261020-r0 tzdata=2026f-r0
+# Upgrade vulnerable BusyBox packages until the base image includes the security fix
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client \
+    && apk add --no-cache ca-certificates=20261020-r0 tzdata=2026f-r0
 COPY --from=build /engine /usr/local/bin/engine
 USER 10001:10001
 EXPOSE 8080
