@@ -1,0 +1,46 @@
+[tools]
+go = "1.27.5"
+golangci-lint = "2.16.0"
+
+[tasks.setup]
+description = "Download Go modules"
+run = "go mod download"
+
+[tasks.lint]
+description = "Verify Go modules and check lint and formatting"
+run = [
+    "go mod tidy -diff",
+    "go mod verify",
+    "golangci-lint run",
+]
+
+[tasks.test]
+description = "Run Go tests with coverage"
+run = "go test -race -cover ./..."
+
+[tasks.build]
+description = "Compile a static Engine binary"
+env.CGO_ENABLED = "0"
+run = "go build -mod=readonly -trimpath -ldflags='-s -w' -o dist/engine ./cmd/engine"
+
+[tasks.package]
+depends = ["build"]
+run = "tar -czf dist/engine.tar.gz -C dist engine"
+
+[tasks.format]
+run = "golangci-lint fmt"
+
+[tasks.check]
+run = ["mise run lint", "mise run test", "mise run build"]
+
+[tasks.start]
+description = "Start the Engine HTTP server"
+env._.file = { path = ".env", optional = true }
+run = "go run ./cmd/engine"
+
+[tasks.generate]
+description = "Generate Go models and HTTP handlers from OpenAPI"
+run = "go tool oapi-codegen -config oapi-codegen.yaml ../../contracts/openapi.yaml"
+
+[tasks.audit]
+run = "go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./..."

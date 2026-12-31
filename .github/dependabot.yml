@@ -1,0 +1,42 @@
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directories: ["/apps/*"]
+    schedule:
+      interval: weekly
+      day: wednesday
+      time: "04:00"
+      timezone: Etc/UTC
+    groups:
+      gomod-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: uv
+    directories: ["/apps/*"]
+    schedule:
+      interval: weekly
+      day: wednesday
+      time: "04:00"
+      timezone: Etc/UTC
+    groups:
+      uv-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: docker
+    directories: ["/apps/*"]
+    schedule:
+      interval: weekly
+      day: wednesday
+      time: "04:00"
+      timezone: Etc/UTC
+    groups:
+      docker-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: wednesday
+      time: "04:00"
+      timezone: Etc/UTC
+    groups:
+      github-actions-minor-patch:
+        update-types: [minor, patch]

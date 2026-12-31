@@ -1,0 +1,46 @@
+openapi: 3.1.0
+info: {title: Arithmetic, version: 1.0.0}
+paths:
+  /v1/add:
+    post:
+      operationId: add
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Operands'}
+      responses:
+        "400": {description: Invalid or missing operand}
+        '200':
+          description: Integer result
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Result'}
+  /v1/multiply:
+    post:
+      operationId: multiply
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Operands'}
+      responses:
+        "400": {description: Invalid or missing operand}
+        '200':
+          description: Integer result
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Result'}
+components:
+  schemas:
+    Operands:
+      type: object
+      required: [a, b]
+      properties:
+        a: {type: integer, format: int32, x-go-type: "*int32"}
+        b: {type: integer, format: int32, x-go-type: "*int32"}
+    Result:
+      type: object
+      required: [value]
+      properties:
+        value: {type: integer, format: int64}

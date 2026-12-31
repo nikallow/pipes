@@ -1,0 +1,50 @@
+[tools]
+python = "3.15.3"
+uv = "0.14.0"
+
+[tasks.setup]
+description = "Sync the development environment"
+run = "uv sync --locked"
+
+[tasks.lint]
+description = "Check Python lint, formatting and types"
+run = [
+    "uv run --locked ruff check",
+    "uv run --locked ruff format --check",
+    "uv run --locked ty check",
+]
+
+[tasks.test]
+description = "Run pytest"
+run = "uv run --locked pytest -q"
+
+[tasks.build]
+description = "Verify uv.lock and build the wheel and sdist"
+run = [
+    "uv lock --check",
+    "uv build --no-sources",
+]
+
+[tasks.start]
+description = "Start the FastAPI gateway with Uvicorn"
+env._.file = { path = ".env", optional = true }
+run = "uv run --locked uvicorn analytics.main:app"
+
+[tasks.generate]
+description = "Generate the Python client from OpenAPI"
+run = "uv run --locked --group codegen openapi-python-client generate --path ../../contracts/openapi.yaml --meta none --config openapi-client.yaml --output-path src/analytics/generated --overwrite --fail-on-warning"
+
+[tasks.format]
+run = ["uv run --locked ruff check --fix", "uv run --locked ruff format"]
+
+[tasks.check]
+run = ["mise run lint", "mise run test", "mise run build"]
+
+[tasks.audit]
+run = "uv audit --locked"
+
+[tasks.package]
+run = [
+    'test -z "${RELEASE_VERSION:-}" || test "$RELEASE_VERSION" = "$(uv version --short)"',
+    "mise run build",
+]

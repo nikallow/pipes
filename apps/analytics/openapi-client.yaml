@@ -1,0 +1,3 @@
+post_hooks:
+  - ruff check . --fix-only
+  - ruff format .

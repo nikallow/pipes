@@ -1,0 +1,21 @@
+# Binaries and build output
+/bin/
+/dist/
+/engine
+*.exe
+
+# Tests and coverage
+*.test
+coverage.out
+coverage.html
+junit.xml
+
+# Local Go workspace
+go.work
+go.work.sum
+
+.env
+.env.*
+!.env.example
+mise.local.toml
+.mise.local.toml

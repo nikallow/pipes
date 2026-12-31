@@ -1,0 +1,10 @@
+# Exclude everything by default
+**
+
+# Project metadata and dependencies
+!pyproject.toml
+!uv.lock
+
+# Application and generated OpenAPI client
+!src/**/*.py
+!src/**/py.typed
