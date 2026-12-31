@@ -1,0 +1,41 @@
+[project]
+name = "pipeline-analytics"
+version = "0.1.0"
+requires-python = ">=3.15,<3.16"
+dependencies = [
+    "fastapi==0.170.3",
+    "uvicorn==0.58.0",
+    "attrs==26.1.0",
+    "pydantic==2.14.4",
+    "httpx2==2.18.4",
+]
+
+[build-system]
+requires = ["uv_build==0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "analytics"
+
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+default = true
+
+[dependency-groups]
+codegen = ["openapi-python-client==0.30.0"]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.8",
+    "ty==1.5.0",
+]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["generated"]
+[tool.ruff.lint]
+select = ["E4","E7","E9","I","F","B","UP","SIM","S","RUF","C4"]
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+[tool.ty.src]
+exclude = ["**/generated/**"]

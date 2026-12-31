@@ -1,0 +1,11 @@
+# Exclude everything by default
+**
+
+# Module dependencies
+!go.mod
+!go.sum
+
+# Application and generated OpenAPI server
+!cmd/**/*.go
+!internal/**/*.go
+**/*_test.go

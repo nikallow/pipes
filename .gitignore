@@ -1,0 +1,27 @@
+# macOS and Windows
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# IDEs and editors
+.idea/
+.vscode/
+.fleet/
+*.iml
+*.swp
+*.swo
+*~
+
+# Local configuration
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+mise.local.toml
+.mise.local.toml
+.direnv/
+
+# Logs
+*.log

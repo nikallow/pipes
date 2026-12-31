@@ -1,0 +1,26 @@
+services:
+  engine:
+    image: ${ENGINE_IMAGE:-arithmetic-engine:local}
+    build: ./apps/engine
+    networks: [backend]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  analytics:
+    image: ${ANALYTICS_IMAGE:-arithmetic-analytics:local}
+    build: ./apps/analytics
+    environment:
+      ENGINE_URL: http://engine:8080
+    depends_on:
+      engine:
+        condition: service_healthy
+    networks: [edge, backend]
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+networks:
+  edge: {}
+  backend:
+    internal: true
