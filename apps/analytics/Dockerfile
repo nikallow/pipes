@@ -13,6 +13,8 @@ COPY src ./src
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --no-dev --no-editable
 
 FROM base AS runtime
+# Remove pip because uv installs all dependencies during the build stage. Fixes sec issue
+RUN python -m pip uninstall -y pip
 COPY --from=build /app/.venv /app/.venv
 USER 10001:10001
 EXPOSE 8000
